@@ -1,0 +1,34 @@
+[
+  {
+    "file": "about.js",
+    "preview": "const sidebar = document.getElementById(\"sidebar\");\r\nconst menuBtn = document.getElementById(\"menuBtn\");\r"
+  },
+  {
+    "file": "db.js",
+    "preview": "const mysql = require(\"mysql2\");\r\nconst db = mysql.createConnection({\r\nmodule.exports = db;\r"
+  },
+  {
+    "file": "login.js",
+    "preview": "const sidebar = document.getElementById(\"sidebar\");\r\nconst menuBtn = document.getElementById(\"menuBtn\");\r\n  const name = document.getElementById(\"name\").value;\r\n  const email_id = document.getElementById(\"email_id\").value;\r\n  const password = document.getElementById(\"password\").value;\r\n    const res = await fetch(\"http://localhost:8000/login/\", {   // ⚡ add /\r\n    const data = await res.json();\r"
+  },
+  {
+    "file": "register.js",
+    "preview": "const sidebar = document.getElementById(\"sidebar\");\r\nconst menuBtn = document.getElementById(\"menuBtn\");\r\nconst form = document.getElementById('registerForm');\r\nconst message = document.getElementById('message');\r\n    const name = document.getElementById('name').value;\r\n    const email_id = document.getElementById('email_id').value;\r\n    const password = document.getElementById('password').value;\r\n    const confirm_password = document.getElementById('confirm_password').value;\r"
+  },
+  {
+    "file": "routesLogin.js",
+    "preview": "const express = require(\"express\");\r\nconst router = express.Router();\r\nconst db = require(\"./db\");\r\nrouter.get(\"/\", (req, res) =>{\r\nrouter.get(\"/:id\", (req, res) =>{\r\n    const { id} = req.params;\r\nrouter.post(\"/\", (req, res)=>{\r\n    const { name, email_id, password} = req.body;\r\nrouter.delete(\"/:id\", (req, res)=>{\r\n    const {id} = req.params;\r\nrouter.put(\"/:id\", (req, res)=>{\r\n    const {id} = req.params;\r\n    const { name, email_id, password} = req.body;\r\nmodule.exports = router;"
+  },
+  {
+    "file": "routesRegister.js",
+    "preview": "const express = require(\"express\");\r\nconst router = express.Router();\r\nconst db = require(\"./db\");\r\nrouter.get(\"/\", (req, res) =>{\r\nrouter.get(\"/:id\", (req, res) =>{\r\n    const { id} = req.params;\r\nrouter.post(\"/\", (req, res)=>{\r\n    const { name, email_id, password, confirm_password } = req.body;\r\n    const sql = \"INSERT INTO Register (name, email_id, password, confirm_password) VALUES (?, ?, ?, ?)\";\r\nrouter.delete(\"/:id\", (req, res)=>{\r\n    const {id} = req.params;\r\nrouter.put(\"/:id\", (req, res)=>{\r\n    const {id} = req.params;\r\n    const { name, email_id, password,confirmed_password} = req.body;\r\nmodule.exports = router;"
+  },
+  {
+    "file": "server.js",
+    "preview": "const express = require(\"express\");\r\nrequire(\"dotenv\").config();\r\nconst cors = require(\"cors\");\r\nconst db = require(\"./db\");\r\nconst login_example = require(\"./routesLogin\");\r\nconst register_example = require(\"./routesRegister\");\r\nconst app= express();\r\napp.use(cors());\r\napp.use(express.json());\r\napp.use(express.urlencoded({ extended: true }));\r\napp.use('/login', login_example);\r\napp.use('/register', register_example);\r\nconst PORT = 8000;\r"
+  },
+  {
+    "file": "todo2.js",
+    "preview": "const menuBtn = document.getElementById(\"menuBtn\");\r\nconst sidebar = document.getElementById(\"sidebar\");\r\nconst main = document.querySelector(\"main\");\r\nconst links = document.querySelectorAll(\".sidebar a[data-page]\");\r\nconst pages = document.querySelectorAll(\".page\");\r\n    const target = link.getAttribute(\"data-page\");\r\nconst todoForm = document.getElementById(\"todoForm\");\r\nconst taskInput = document.getElementById(\"taskInput\");\r\nconst taskList = document.getElementById(\"taskList\");\r\nconst completedList = document.getElementById(\"completedList\");\r\nconst totalTasksEl = document.getElementById(\"totalTasks\");\r\nconst pendingTasksEl = document.getElementById(\"pendingTasks\");\r\nconst completedTasksEl = document.getElementById(\"completedTasks\");\r\n  const taskText = taskInput.value.trim();\r\n  const task = { id: Date.now(), text: taskText, completed: false };\r\n    const li = document.createElement(\"li\");\r\n    const btn = document.createElement(\"button\");\r\n  const total = tasks.length;\r\n  const completed = tasks.filter(t => t.completed).length;\r\n  const pending = total - completed;\r"
+  }
+]
